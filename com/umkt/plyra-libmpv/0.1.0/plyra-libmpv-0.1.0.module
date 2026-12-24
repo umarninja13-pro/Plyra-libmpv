@@ -1,0 +1,94 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.umkt",
+    "module": "plyra-libmpv",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.3.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "plyra-libmpv-0.1.0.aar",
+          "url": "plyra-libmpv-0.1.0.aar",
+          "size": 79450255,
+          "sha512": "119bf775ca7cd9bffbdd27def05ef25dd9e5ad9fc1b3f38e7355b0e8b016cc877c457a895fbe5ec8a1030c132c495760ec4dbe7c5000862263793a2ddf174622",
+          "sha256": "096811574c19169e7c43c3728970b7a30c524b219b6566ec6c33b1fd3a80ba0d",
+          "sha1": "c7621970ba16045a11af1482dae495833127b4f2",
+          "md5": "dbdfa81af3704950fba0b3edb4ec8ac6"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.13.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "plyra-libmpv-0.1.0.aar",
+          "url": "plyra-libmpv-0.1.0.aar",
+          "size": 79450255,
+          "sha512": "119bf775ca7cd9bffbdd27def05ef25dd9e5ad9fc1b3f38e7355b0e8b016cc877c457a895fbe5ec8a1030c132c495760ec4dbe7c5000862263793a2ddf174622",
+          "sha256": "096811574c19169e7c43c3728970b7a30c524b219b6566ec6c33b1fd3a80ba0d",
+          "sha1": "c7621970ba16045a11af1482dae495833127b4f2",
+          "md5": "dbdfa81af3704950fba0b3edb4ec8ac6"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "plyra-libmpv-0.1.0-sources.jar",
+          "url": "plyra-libmpv-0.1.0-sources.jar",
+          "size": 17320,
+          "sha512": "9e08cff4d96c8580dd9edcbe071a4ab7e815b58a830194a010d9bd828a8dbcb34e8e1bef20138fcb0b5d17bf0d934f2bd72eb88a72294e156eaedae72ca934d2",
+          "sha256": "0207f041dec1626ad092755fba138d1c9c2e4a306b0c529619183634ec7f7d3f",
+          "sha1": "20de2fb040a356abc01d0d0d385fe84fb6cd7d6e",
+          "md5": "d36dfda68eaa782500a7f7a123379fe6"
+        }
+      ]
+    }
+  ]
+}

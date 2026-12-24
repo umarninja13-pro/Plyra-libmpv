@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plyra-libmpv Maven Repository</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      max-width: 56rem;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid #8884; padding-bottom: 0.25rem; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    code { overflow-wrap: anywhere; }
+    pre {
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      background: #8881;
+      border-radius: 6px;
+    }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #8884; vertical-align: top; }
+    th { white-space: nowrap; }
+    .muted { opacity: 0.75; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <h1>Plyra-libmpv Maven Repository</h1>
+  <p class="muted">
+    Static Maven repository for <code>com.umkt:plyra-libmpv</code>, served from the
+    <code>gh-pages</code> branch of
+    <a href="https://github.com/umarninja13-pro/Plyra-libmpv">umarninja13-pro/Plyra-libmpv</a>.
+  </p>
+
+  <h2>Artifact</h2>
+  <table>
+    <tr><th>Coordinates</th><td><code>com.umkt:plyra-libmpv:0.1.0</code></td></tr>
+    <tr><th>Repository URL</th><td><code>https://umarninja13-pro.github.io/Plyra-libmpv</code></td></tr>
+    <tr><th>Release tag</th><td><code>v0.1.0-plyra.1</code></td></tr>
+    <tr><th>AAR</th><td><code>plyra-libmpv-0.1.0.aar</code> (79,450,255 bytes)<br>SHA-256: <code>096811574c19169e7c43c3728970b7a30c524b219b6566ec6c33b1fd3a80ba0d</code></td></tr>
+  </table>
+
+  <h2>Gradle usage</h2>
+  <pre><code>// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://umarninja13-pro.github.io/Plyra-libmpv") }
+    }
+}
+
+// app/build.gradle.kts
+dependencies {
+    implementation("com.umkt:plyra-libmpv:0.1.0")
+}</code></pre>
+
+  <h2>Files</h2>
+  <table>
+    <tr><th>File</th><th>Bytes</th></tr>
+    <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar">plyra-libmpv-0.1.0.aar</a></td><td>79,450,255</td></tr>
+    <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.pom">plyra-libmpv-0.1.0.pom</a></td><td>1,177</td></tr>
+    <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.module">plyra-libmpv-0.1.0.module</a></td><td>3,044</td></tr>
+    <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0-sources.jar">plyra-libmpv-0.1.0-sources.jar</a></td><td>17,320</td></tr>
+    <tr><td><a href="com/umkt/plyra-libmpv/maven-metadata.xml">maven-metadata.xml</a></td><td>327</td></tr>
+  </table>
+  <p class="muted">
+    Every published file also has <code>.md5</code>, <code>.sha1</code>,
+    <code>.sha256</code> and <code>.sha512</code> checksum sidecars in the same
+    directory.
+  </p>
+
+  <h2>Corresponding source</h2>
+  <p>
+    The accepted 0.1.0 AAR links GPL-3.0-or-later and LGPL-2.1-or-later
+    components. Exact corresponding source for the repository snapshot and all
+    pinned third-party libraries is attached to release
+    <code>v0.1.0-plyra.1</code>:
+  </p>
+  <p>
+    <a href="https://github.com/umarninja13-pro/Plyra-libmpv/releases/download/v0.1.0-plyra.1/plyra-libmpv-0.1.0-corresponding-source.tar.xz">
+      <code>plyra-libmpv-0.1.0-corresponding-source.tar.xz</code>
+    </a>
+  </p>
+  <p class="muted">
+    Source repository at the release tag:
+    <a href="https://github.com/umarninja13-pro/Plyra-libmpv/tree/v0.1.0-plyra.1">github.com/umarninja13-pro/Plyra-libmpv/tree/v0.1.0-plyra.1</a>.
+    The source archive includes a manifest, patches, license files and a
+    per-file <code>SHA256SUMS</code>.
+  </p>
+
+  <h2>Licenses and notices</h2>
+  <ul>
+    <li><a href="LICENSE">LICENSE</a> — project license (MIT).</li>
+    <li><a href="NOTICE">NOTICE</a> — bundled libraries, versions, licenses and source availability.</li>
+    <li><a href="https://github.com/umarninja13-pro/Plyra-libmpv/tree/v0.1.0-plyra.1/licenses">licenses/</a> — 29 third-party license texts (also present in the <code>licenses/</code> directory of this site).</li>
+  </ul>
+  <p class="muted">
+    Downstream distributors must preserve <code>LICENSE</code>, <code>NOTICE</code>,
+    the <code>licenses/</code> files and a working link to the corresponding
+    source archive (or provide an equivalent GPLv3-compliant source offer).
+  </p>
+</body>
+</html>
