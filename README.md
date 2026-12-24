@@ -38,9 +38,9 @@ Other artifact properties:
 
 ## Using it
 
-Plyra-libmpv is not currently published to a public Maven repository. Build the
-artifact locally (see [Building](#building)), or download the Maven repository
-from the `release` workflow artifact, and point Gradle at that local repository:
+Plyra-libmpv is published to a public Maven repository at
+`https://umarninja13-pro.github.io/Plyra-libmpv`. Point Gradle at that
+repository:
 
 ```kotlin
 // settings.gradle.kts (or repositories in your project)
@@ -48,7 +48,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("/absolute/path/to/Plyra-libmpv/app/build/repo") }
+        maven { url = uri("https://umarninja13-pro.github.io/Plyra-libmpv") }
     }
 }
 
