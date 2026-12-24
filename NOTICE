@@ -1,0 +1,219 @@
+# NOTICE
+
+Plyra-libmpv — third-party notices, licenses and source-availability audit
+
+Copyright (c) 2016 Ilya Zhuravlev
+Copyright (c) 2016 sfan5 <sfan5@live.de>
+
+Plyra-libmpv is based on
+[mpvRex-libmpv](https://github.com/mpvRex/mpvRex-libmpv), which is a fork of
+[mpv-android](https://github.com/mpv-android/mpv-android). The project's own
+source code is distributed under the MIT License kept unchanged in the
+repository root [`LICENSE`](LICENSE). The copyright notices and license text
+in that file are preserved.
+
+This NOTICE covers the **Plyra-libmpv 0.1.0 AAR** (all four ABIs plus its
+classes and assets). License texts referenced below are in [`licenses/`](licenses/).
+Dependency versions are pinned in
+[`buildscripts/include/depinfo.sh`](buildscripts/include/depinfo.sh), and the
+fetch URLs/revisions are in
+[`buildscripts/include/download-deps.sh`](buildscripts/include/download-deps.sh).
+License texts were taken from each component's own pinned/upstream source, not
+inferred from metadata.
+
+## 1. Bundled in the AAR — native libraries and project code
+
+| Component | Version / revision | Where in the AAR | License | License text(s) |
+|---|---|---|---|---|
+| Plyra-libmpv player layer (`libplayer.so`, Kotlin API in `classes.jar`, manifest/resources) | This repository; 0.1.0 code baseline `f3e3a8773da3e736393d127d22d40ccbdf48acd5` | `classes.jar`, `jni/<abi>/libplayer.so`, all ABIs | MIT | [`LICENSE`](LICENSE) |
+| mpv | 0.42.0-UNKNOWN; commit `ec87451370bfe19ad36976bc27658cce1648828d` | `jni/<abi>/libmpv.so` (statically linked; patched with `buildscripts/patches/mpv-shaders.patch` and `buildscripts/patches/mpv-speed-sync.patch`) | GPL-2.0-or-later by default (LGPL-2.1-or-later only if built with GPL-only files disabled via `-Dgpl=false`, which is not enabled here). This build links GPL-3.0-or-later FFmpeg, so the combined `libmpv.so` is distributed under **GPL-3.0-or-later**. | [`licenses/mpv-Copyright`](licenses/mpv-Copyright), [`licenses/mpv-LICENSE.GPL`](licenses/mpv-LICENSE.GPL), [`licenses/mpv-LICENSE.LGPL`](licenses/mpv-LICENSE.LGPL), [`licenses/FFmpeg-COPYING.GPLv3`](licenses/FFmpeg-COPYING.GPLv3) |
+| FFmpeg | `n8.1.2` (annotated tag object `1c2c67c0b9f7f66ab32c19dcf7f227bcd290aa4c`, commit `38b88335f99e76ed89ff3c93f877fdefce736c13`) | `jni/<abi>/libavcodec.so`, `libavdevice.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libswresample.so`, `libswscale.so`, all ABIs | **GPL-3.0-or-later** — configured with `--enable-gpl --enable-version3`; FFmpeg configure reports `License: GPL version 3 or later`. Upstream base license is LGPL-2.1-or-later per `FFmpeg-LICENSE.md`. | [`licenses/FFmpeg-LICENSE.md`](licenses/FFmpeg-LICENSE.md), [`licenses/FFmpeg-COPYING.GPLv3`](licenses/FFmpeg-COPYING.GPLv3), [`licenses/FFmpeg-COPYING.GPLv2`](licenses/FFmpeg-COPYING.GPLv2), [`licenses/FFmpeg-COPYING.LGPLv2.1`](licenses/FFmpeg-COPYING.LGPLv2.1), [`licenses/FFmpeg-COPYING.LGPLv3`](licenses/FFmpeg-COPYING.LGPLv3) |
+| libplacebo | 7.420.0; commit `4cae5a1bdc32084b4757eca9906433d56f3aa3d4` (with submodules) | statically linked into `libmpv.so` | LGPL-2.1-or-later | [`licenses/libplacebo-LICENSE`](licenses/libplacebo-LICENSE) |
+| libass | 0.17.5; commit `e8d515ae1b7021fa2c888daec730b7a90bd6f276` | statically linked into `libmpv.so` | ISC | [`licenses/libass-COPYING`](licenses/libass-COPYING) |
+| FreeType | 2.14.3 (fetched via `VER-2-14-3`) | statically linked into `libmpv.so` | FreeType License (FTL) **or** GPL-2.0-or-later (dual) | [`licenses/FreeType-FTL`](licenses/FreeType-FTL), [`licenses/FreeType-GPLv2`](licenses/FreeType-GPLv2) |
+| FriBidi | 1.0.16 | statically linked into `libmpv.so` | LGPL-2.1-or-later | [`licenses/fribidi-COPYING`](licenses/fribidi-COPYING) |
+| HarfBuzz | 14.2.1 | statically linked into `libmpv.so` | MIT ("Old MIT") | [`licenses/harfbuzz-COPYING`](licenses/harfbuzz-COPYING) |
+| libunibreak | 7.0 | statically linked into `libmpv.so` | zlib | [`licenses/libunibreak-LICENCE`](licenses/libunibreak-LICENCE) |
+| Lua | 5.2.4 | statically linked into `libmpv.so` | MIT | [`licenses/Lua-5.2.4-LICENSE.txt`](licenses/Lua-5.2.4-LICENSE.txt) |
+| dav1d | commit `cb287e947ecb40e1fb6626212143fdb35743c5a7` | statically linked into `libavcodec.so` (FFmpeg `--enable-libdav1d`) | BSD-2-Clause | [`licenses/dav1d-COPYING`](licenses/dav1d-COPYING) |
+| Mbed TLS | 3.6.5 | statically linked into `libavformat.so` (FFmpeg `--enable-mbedtls`) | Apache-2.0 **or** GPL-2.0-or-later (dual; choose either) | [`licenses/mbedtls-LICENSE`](licenses/mbedtls-LICENSE) |
+| libxml2 | 2.15.4 | statically linked into `libavformat.so` (FFmpeg `--enable-libxml2`) | MIT | [`licenses/libxml2-Copyright`](licenses/libxml2-Copyright) |
+| shaderc | 2022.3 (sources shipped in Android NDK r29: `<ndk>/sources/third_party/shaderc`) | statically linked into libplacebo → `libmpv.so` | Apache-2.0 | [`licenses/shaderc-LICENSE.txt`](licenses/shaderc-LICENSE.txt) |
+| glslang | 11.11.0; revision `89db4e1caa273a057ea46deba709c6e50001b314` (shaderc v2022.3 `DEPS`; NDK `CHANGES.md` matches) | statically linked into `libshaderc_combined` → libplacebo → `libmpv.so` | Multiple permissive licenses: BSD-3-Clause, BSD-2-Clause, MIT, Apache-2.0, plus Bison exception and NVIDIA/Khronos notices (see file) | [`licenses/glslang-LICENSE.txt`](licenses/glslang-LICENSE.txt) |
+| SPIRV-Tools | v2022.4; revision `eb0a36633d2acf4de82588504f951ad0f2cecacb` (shaderc v2022.3 `DEPS`; NDK `CHANGES` matches) | statically linked into `libshaderc_combined` → libplacebo → `libmpv.so` | Apache-2.0 | [`licenses/spirv-tools-LICENSE.txt`](licenses/spirv-tools-LICENSE.txt) |
+| SPIRV-Headers | revision `85a1ed200d50660786c1a88d9166e871123cce39` (shaderc v2022.3 `DEPS`) | build-time headers used by shaderc/SPIRV-Tools | MIT | [`licenses/spirv-headers-LICENSE.txt`](licenses/spirv-headers-LICENSE.txt) |
+| Android NDK libc++ (`libc++_shared.so`) | Android NDK r29 (`29.0.14206865`); LLVM/clang 21.0.0, LLVM source commit `5e96669f06077099aa41290cdb4c5e6fa0f59349` | `jni/<abi>/libc++_shared.so`, all ABIs | Apache-2.0 WITH LLVM-exception; the file also reproduces legacy libc++ NCSA and MIT dual-license terms | [`licenses/LLVM-libc++-LICENSE.txt`](licenses/LLVM-libc++-LICENSE.txt) |
+
+Additional notes:
+
+- FFmpeg includes a small number of files under other terms (see
+  `licenses/FFmpeg-LICENSE.md`). In particular, the libjpeg-derived files in
+  `libavcodec` require the Independent JPEG Group credit in documentation:
+  **"This software is based in part on the work of the Independent JPEG
+  Group."** The FFmpeg `tests/reference.pnm` expat-licensed file is a test
+  asset and is not shipped in the AAR.
+- Android platform libraries used at runtime (`liblog`, `libGLESv3`, `libEGL`,
+  `libatomic`, `libmediandk`, platform Vulkan/zlib, etc.) are provided by the
+  device's Android system and are **not** bundled in the AAR.
+
+## 2. Bundled assets
+
+| Asset | Version / provenance | Where in the AAR | License | License text |
+|---|---|---|---|---|
+| `subfont.ttf` | `Go Noto Current-Regular`, Version 2.012; Copyright 2022 The Noto Project Authors (`https://github.com/notofonts/latin-greek-cyrillic`); font metadata source: `https://github.com/satbyy/go-noto-universal/tree/0f4be64` (commit `0f4be64`) | `assets/subfont.ttf` (SHA-256 `882afbab965608c2d2bc627fd8016b962aa5a6be2d358f9de24a7b5967c5632e`) | SIL Open Font License 1.1 | [`licenses/Noto-OFL-1.1.txt`](licenses/Noto-OFL-1.1.txt) |
+| `cacert.pem` | curl CA Root bundle converted from Mozilla's `certdata.txt` as of `Tue Dec 2 04:12:02 2025 GMT` using `mk-ca-bundle.pl version 1.30`; header SHA-256 `a903b3cd05231e39332515ef7ebe37e697262f39515a52015c23c62805b73cd0`. curl's CA Extract page states the converted PEM file is licensed under the same license as the Mozilla source file: MPL 2.0. Added in upstream commit `1eda60a6` (`assets: add cacert.pem for TLS validation`). | `assets/cacert.pem` (SHA-256 `f1407d974c5ed87d544bd931a278232e13925177e239fca370619aba63c757b4`) | Mozilla Public License 2.0 (MPL-2.0) | [`licenses/MPL-2.0.txt`](licenses/MPL-2.0.txt) |
+
+## 3. Declared POM dependencies — external, not bundled in the AAR
+
+These are declared by the published POM/Gradle module metadata as `runtime`
+dependencies and are resolved by the consumer's build. They are **not** inside
+the AAR (`classes.jar` contains only Plyra-libmpv's own Kotlin classes).
+
+| Dependency | Version | License | License text |
+|---|---|---|---|
+| `org.jetbrains.kotlin:kotlin-stdlib` | 2.2.21 | Apache-2.0 | [`licenses/Kotlin-stdlib-LICENSE.txt`](licenses/Kotlin-stdlib-LICENSE.txt) |
+| `androidx.core:core-ktx` | 1.13.1 | Apache-2.0 | [`licenses/AndroidX-LICENSE.txt`](licenses/AndroidX-LICENSE.txt) |
+
+Their transitive dependencies are governed by their own licenses as resolved
+by the host project.
+
+## 4. Build-time dependencies — not redistributed
+
+The AAR does not contain the Android SDK, NDK toolchain binaries (other than
+`libc++_shared.so`), Gradle/AGP, Kotlin Gradle plugin, Meson, Ninja, or other
+host build tools. Build-time components include Android SDK platform 35 /
+build-tools 35.0.0 / command-line tools (`11076708_latest`), NDK r29
+(`29.0.14206865`), Gradle 9.3.1, Android Gradle Plugin 9.1.1, Kotlin Gradle
+plugin 2.2.21, JDK 17, Meson 1.12.1, and `gas-preprocessor`.
+
+Vulkan-Headers 1.4.309 is used only at compile time (headers are not shipped
+in the AAR); its license is Apache-2.0 OR MIT and is included for
+completeness at [`licenses/Vulkan-Headers-LICENSE.txt`](licenses/Vulkan-Headers-LICENSE.txt).
+
+## 5. GPLv3+ build: what applies to the AAR
+
+[`buildscripts/scripts/ffmpeg.sh`](buildscripts/scripts/ffmpeg.sh) configures
+FFmpeg with:
+
+```text
+--enable-gpl --enable-version3
+```
+
+The 0.1.0 release build log shows FFmpeg configure printing
+`License: GPL version 3 or later` for all ABIs. Because FFmpeg is GPLv3+:
+
+1. The bundled FFmpeg shared libraries (`libavcodec`, `libavdevice`,
+   `libavfilter`, `libavformat`, `libavutil`, `libswresample`, `libswscale`)
+   are **GPL-3.0-or-later** works.
+2. mpv itself is GPL-2.0-or-later by default (`LICENSE.GPL`; alternatively
+   LGPL-2.1-or-later only when built with `-Dgpl=false` and without GPL-only
+   files, which is not how this build is configured). Linking it with
+   GPL-3.0-or-later FFmpeg makes the combined `libmpv.so` a combined work that
+   must be distributed under **GPL-3.0-or-later**. The meson configuration in
+   the release log lists the `gpl` feature as enabled.
+3. `libmpv.so` statically incorporates LGPL-2.1-or-later libplacebo and
+   FriBidi, plus permissively licensed libass, FreeType, HarfBuzz,
+   libunibreak, Lua, shaderc, glslang and SPIRV-Tools. Their license texts and
+   notices are in [`licenses/`](licenses/). Static linking of LGPL components
+   requires preserving the LGPL notices and making the Corresponding Source
+   (including build scripts) available so recipients can relink modified
+   versions; providing the source and build scripts described in section 6
+   addresses that availability.
+4. The Plyra-libmpv JNI/Kotlin code (`libplayer.so`, `classes.jar`) remains
+   MIT-licensed, but the AAR as distributed contains GPLv3+ binaries. Anyone
+   who conveys the AAR, or an app embedding it, must satisfy GPLv3 for those
+   binaries.
+
+### Obligations when distributing the AAR or an app containing it
+
+- Ship the root [`LICENSE`](LICENSE), this [`NOTICE`](NOTICE), and the complete
+  [`licenses/`](licenses/) directory (or otherwise provide the applicable
+  license texts and notices as required).
+- Provide **Corresponding Source** for the GPLv3+ binaries (`libav*`, `libsw*`,
+  and GPL-mode `libmpv.so`): FFmpeg, mpv (including the patches used), all
+  statically linked components inside those binaries, and the scripts/
+  configuration needed to build and install them. GPLv3 allows a written offer
+  or source via the same network server used to distribute the binary; those
+  options must be planned before public release.
+- Do not add license terms or technical/contractual restrictions that conflict
+  with GPLv3 (including anti-circumvention/DRM restrictions or additional
+  patent restrictions). GPLv3's patent license and termination terms apply.
+- **GPLv3 §6 Installation Information (user products):** if these binaries are
+  distributed as part of a "User Product" (for example, a locked Android
+  device/app), the distributor must ensure the recipient can install a modified
+  version as required by GPLv3 §6. Android app signing, verified boot or locked
+  bootloaders can interact with this requirement; downstream app distributors
+  should verify compliance.
+- Preserve the FFmpeg IJG credit noted in section 1 and all third-party
+  copyright/license notices.
+
+This NOTICE is a compliance summary, not legal advice; consult qualified
+counsel for a release-specific compliance review.
+
+## 6. Corresponding source availability audit (as of 2026-12-24)
+
+### What this repository currently provides
+
+- Build scripts for every component, plus exact version/commit pins in
+  [`buildscripts/include/depinfo.sh`](buildscripts/include/depinfo.sh) and
+  fetch rules in [`buildscripts/include/download-deps.sh`](buildscripts/include/download-deps.sh).
+- Source for the project's own JNI/Kotlin code and the patches applied to mpv:
+  [`buildscripts/patches/mpv-shaders.patch`](buildscripts/patches/mpv-shaders.patch)
+  and
+  [`buildscripts/patches/mpv-speed-sync.patch`](buildscripts/patches/mpv-speed-sync.patch).
+  (The repository also contains legacy `vulkan.patch` and
+  `buildscripts/vulkan-fix.sh` files that the current build scripts do not
+  reference.)
+- Pinned upstream URLs/revisions:
+  - mpv `ec87451370bfe19ad36976bc27658cce1648828d`, libplacebo
+    `4cae5a1bdc32084b4757eca9906433d56f3aa3d4` (recursive submodules), libass
+    `e8d515ae1b7021fa2c888daec730b7a90bd6f276`, dav1d
+    `cb287e947ecb40e1fb6626212143fdb35743c5a7`.
+  - FFmpeg tag `n8.1.2`, resolved to commit
+    `38b88335f99e76ed89ff3c93f877fdefce736c13` (annotated tag object
+    `1c2c67c0b9f7f66ab32c19dcf7f227bcd290aa4c`).
+  - Lua 5.2.4, libunibreak 7.0, HarfBuzz 14.2.1, FriBidi 1.0.16, FreeType
+    2.14.3, Mbed TLS 3.6.5, libxml2 2.15.4 (release tarballs / git clone as
+    listed in `download-deps.sh`).
+  - Android NDK r29 (`29.0.14206865`) supplies shaderc 2022.3,
+    glslang 11.11.0 (`89db4e1c...`), SPIRV-Tools v2022.4 (`eb0a3663...`),
+    SPIRV-Headers (`85a1ed20...`) and LLVM libc++ (LLVM commit `5e96669f...`).
+  - Vulkan-Headers 1.4.309 (compile-time only) and Meson 1.12.1.
+
+### Gaps / risks before public distribution
+
+1. **No dedicated release tag or source archive for this 0.1.0 build.**
+   The 0.1.0 artifact was built from code baseline commit
+   `f3e3a8773da3e736393d127d22d40ccbdf48acd5`, which is not tagged. The
+   existing tag `v0.1.0` points to an older upstream commit
+   `6fd92aad092ead3f1db177707314db5537a4dfce` (2026-11-29), and `v0.1.2`
+   points to upstream `192b3495cbd891c9f7a23d8d33b0fd61ce4694e9`. The
+   `release` workflow only uploads the Maven repository as a workflow
+   artifact; it does not create a tag, GitHub Release, source archive or
+   public Maven publication.
+2. **Dependency sources are not vendored in this repository.** They are
+   downloaded from upstream at build time. Upstream tarballs or git history
+   could move or disappear, so the repository alone does not guarantee durable
+   Corresponding Source for recipients.
+3. **FreeType is fetched from a branch/tag name (`VER-2-14-3`), not an immutable
+   commit**, and FFmpeg is fetched shallowly by tag (`n8.1.2`). The resolved
+   FFmpeg commit is recorded above but not encoded in the fetch script.
+4. **Downloads are not checksum-verified by the scripts.** Tarballs and the NDK
+   archive are fetched from upstream URLs without hash checks; this is a
+   supply-chain and reproducibility risk (and also means a future archive
+   differs silently if upstream changes).
+5. **Global source offer is not yet published.** No GPLv3 source offer/document
+   is provided to recipients outside this repository.
+
+### Recommended actions before publishing anything
+
+- Create a dedicated, unambiguous release tag for the release commit (note the
+  existing reused `v0.1.0` tag) and publish a durable source snapshot/source
+  offer containing this repository, `NOTICE`, `licenses/`, patches and the
+  exact dependency sources used (or provide a GPLv3-compliant written offer).
+- In a separately approved build-script change, pin FreeType by exact commit,
+  record/verify checksums for all downloaded archives, and consider mirroring
+  release-critical dependency sources.
+- Ensure every distributed AAR/app ships `LICENSE`, `NOTICE`, `licenses/` and
+  a working Corresponding Source link/offer, and have downstream app
+  distributors review GPLv3 §6 Installation Information obligations.
