@@ -32,7 +32,7 @@ build_prefix() {
 	IN_CI=1 ./include/download-deps.sh
 
 	msg "Compiling"
-	for arch in armv7l arm64 x86 x86_64; do
+	for arch in armv7l arm64; do
 		./buildall.sh --arch $arch --only-deps mpv
 	done
 
@@ -62,9 +62,9 @@ elif [ "$1" = "install" ]; then
 
 	msg "Fetching mpv + Vulkan headers"
 	mkdir -p deps/mpv deps/vulkan-headers
-	$WGET https://github.com/mpv-player/mpv/archive/master.tar.gz -O master.tgz
-	tar -xzf master.tgz -C deps/mpv --strip-components=1
-	rm master.tgz
+	$WGET "https://github.com/mpv-player/mpv/archive/$v_mpv.tar.gz" -O mpv.tgz
+	tar -xzf mpv.tgz -C deps/mpv --strip-components=1
+	rm mpv.tgz
 	# not part of the prefix, so a cached prefix does not satisfy this.
 	# keep in sync with the block in include/download-deps.sh
 	if [ ! -f deps/vulkan-headers/include/vulkan/vulkan_core.h ]; then

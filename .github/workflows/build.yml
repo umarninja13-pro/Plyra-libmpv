@@ -8,12 +8,12 @@ on:
 
 jobs:
   # Builds (or restores) the native prefix once per dependency version and publishes it,
-  # instead of rebuilding it for all four architectures inside every matrix job.
+  # instead of rebuilding it for both supported architectures inside every matrix job.
   #
   # The previous setup called `ci.sh install` in each matrix job, and its build_prefix()
-  # compiles the prefix for armv7l, arm64, x86 AND x86_64 -- so four jobs meant sixteen
-  # full dependency builds. Sharing via actions/cache there was also racy: parallel jobs
-  # all miss at once and only one of the four saves can win the key.
+  # recompiled the prefix for every architecture -- so each matrix job rebuilt all the
+  # dependencies. Sharing via actions/cache there was also racy: parallel jobs
+  # all miss at once and only one of the saves can win the key.
   setup:
     runs-on: ubuntu-latest
     outputs:
@@ -55,13 +55,13 @@ jobs:
       # Mirrors build_prefix() in buildscripts/include/ci.sh, minus the gh-cache tarball
       # (actions/cache stores the paths directly). Deliberately stops at dependencies:
       # libmpv and libplayer.so are built per architecture in the matrix jobs.
-      - name: Build prefix for all architectures (cache miss)
+      - name: Build prefix for both architectures (cache miss)
         if: steps.prefix-cache.outputs.cache-hit != 'true'
         run: |
           set -x
           cd buildscripts
           ./include/download-sdk.sh
-          for arch in armv7l arm64 x86 x86_64; do
+          for arch in armv7l arm64; do
             ./buildall.sh --arch "$arch" --only-deps mpv
           done
 
@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        architecture: [ armv7l, arm64, x86, x86_64 ]
+        architecture: [ armv7l, arm64 ]
     permissions:
       contents: write
 
@@ -123,7 +123,7 @@ jobs:
           cd buildscripts
           # The setup job builds dependencies only (--only-deps mpv); libmpv itself is
           # built per matrix job, so assert on a dependency that every arch installs.
-          for arch in armv7l arm64 x86 x86_64; do
+          for arch in armv7l arm64; do
             test -f "prefix/$arch/lib/pkgconfig/libavcodec.pc" || {
               echo "::error::missing prefix for $arch"; exit 1; }
             # mpv >= v0.42.0 needs Vulkan 1.4 headers, which the NDK does not
@@ -131,7 +131,7 @@ jobs:
             test -f "prefix/$arch/usr/local/include/vulkan/vulkan_core.h" || {
               echo "::error::missing vulkan headers in prefix for $arch"; exit 1; }
           done
-          echo "all four prefixes present"
+          echo "both prefixes present"
 
       - name: Build the release artifacts
         run: |

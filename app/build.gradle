@@ -10,7 +10,9 @@ android {
     }
 
     publishing {
-        singleVariant('release')
+        singleVariant('release') {
+            withSourcesJar()
+        }
     }
 }
 
@@ -24,9 +26,9 @@ afterEvaluate {
         publications {
             release(MavenPublication) {
                 from components.release
-                groupId = 'com.github.sfsakhawat999'
-                artifactId = 'mpvRex-libmpv'
-                version = System.getenv("VERSION_TAG") ?: 'v0.1.2'
+                groupId = 'com.umkt'
+                artifactId = 'plyra-libmpv'
+                version = System.getenv("VERSION_TAG") ?: '0.1.0'
             }
         }
         repositories {

@@ -2,10 +2,22 @@
 
 . ./include/depinfo.sh
 
-[ -z "$IN_CI" ] && IN_CI=0
 [ -z "$WGET" ] && WGET=wget
 
 mkdir -p deps && cd deps
+
+# Clone (or reset) a git dependency at an exact revision. Full history is kept
+# so `git describe` matches the version strings of the pinned build.
+fetch_pinned() {
+	local dir="$1" url="$2" rev="$3"
+	if [ ! -d "$dir/.git" ]; then
+		rm -rf "$dir"
+		git clone "$url" "$dir"
+	else
+		git -C "$dir" fetch --tags origin
+	fi
+	git -C "$dir" checkout -q --detach --force "$rev"
+}
 
 # mbedtls
 if [ ! -d mbedtls ]; then
@@ -15,13 +27,15 @@ if [ ! -d mbedtls ]; then
 fi
 
 # dav1d
-[ ! -d dav1d ] && git clone https://github.com/videolan/dav1d
+fetch_pinned dav1d https://github.com/videolan/dav1d "$v_dav1d"
 
-# ffmpeg
-if [ ! -d ffmpeg ]; then
-	args=()
-	[ $IN_CI -eq 1 ] && args+=(--depth=1 -b "$v_ci_ffmpeg")
-	git clone https://github.com/FFmpeg/FFmpeg ffmpeg "${args[@]}"
+# ffmpeg (shallow clone is enough: only the short commit hash is recorded)
+if [ ! -d ffmpeg/.git ]; then
+	rm -rf ffmpeg
+	git clone --depth=1 -b "$v_ci_ffmpeg" https://github.com/FFmpeg/FFmpeg ffmpeg
+else
+	git -C ffmpeg fetch -q --depth=1 origin "$v_ci_ffmpeg"
+	git -C ffmpeg checkout -q --detach --force FETCH_HEAD
 fi
 
 # freetype2
@@ -56,7 +70,7 @@ if [ ! -d unibreak ]; then
 fi
 
 # libass
-[ ! -d libass ] && git clone https://github.com/libass/libass
+fetch_pinned libass https://github.com/libass/libass "$v_libass"
 
 # lua
 if [ ! -d lua ]; then
@@ -73,10 +87,11 @@ see <ndk>/sources/third_party/shaderc
 HEREDOC
 
 # libplacebo
-[ ! -d libplacebo ] && git clone --recursive https://github.com/haasn/libplacebo
+fetch_pinned libplacebo https://github.com/haasn/libplacebo "$v_libplacebo"
+git -C libplacebo submodule update --init --recursive -q
 
 # mpv
-[ ! -d mpv ] && git clone https://github.com/mpv-player/mpv
+fetch_pinned mpv https://github.com/mpv-player/mpv "$v_mpv"
 
 # vulkan headers (see v_vulkan in depinfo.sh; only needed for compiling).
 # tested by file, not directory: an interrupted download leaves the directory

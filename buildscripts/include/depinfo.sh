@@ -17,6 +17,12 @@ v_freetype=2.14.3
 v_mbedtls=3.6.5
 v_libxml2=2.15.4
 
+# Pinned git sources (exact revisions used for v0.1.2)
+v_mpv=ec87451370bfe19ad36976bc27658cce1648828d
+v_libplacebo=4cae5a1bdc32084b4757eca9906433d56f3aa3d4
+v_libass=e8d515ae1b7021fa2c888daec730b7a90bd6f276
+v_dav1d=cb287e947ecb40e1fb6626212143fdb35743c5a7
+
 
 ## Dependency tree
 
@@ -38,7 +44,7 @@ dep_mpv_android=(mpv)
 
 ## for CI workflow
 
-# pinned ffmpeg revision
+# pinned ffmpeg revision (used for local builds as well as CI)
 v_ci_ffmpeg=n8.1.2
 
 # Vulkan headers used to compile mpv.
@@ -50,4 +56,4 @@ v_ci_ffmpeg=n8.1.2
 v_vulkan=1.4.309
 
 # filename used to uniquely identify a build prefix
-ci_tarball="prefix-ndk-${v_ndk}-lua-${v_lua}-unibreak-${v_unibreak}-harfbuzz-${v_harfbuzz}-fribidi-${v_fribidi}-freetype-${v_freetype}-mbedtls-${v_mbedtls}-libxml2-${v_libxml2}-ffmpeg-${v_ci_ffmpeg}-vulkan-${v_vulkan}.tgz"
+ci_tarball="prefix-ndk-${v_ndk}-lua-${v_lua}-unibreak-${v_unibreak}-harfbuzz-${v_harfbuzz}-fribidi-${v_fribidi}-freetype-${v_freetype}-mbedtls-${v_mbedtls}-libxml2-${v_libxml2}-ffmpeg-${v_ci_ffmpeg}-vulkan-${v_vulkan}-mpv-${v_mpv}-libplacebo-${v_libplacebo}-libass-${v_libass}-dav1d-${v_dav1d}.tgz"
