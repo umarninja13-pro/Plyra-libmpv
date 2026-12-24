@@ -47,6 +47,9 @@ dep_mpv_android=(mpv)
 # pinned ffmpeg revision (used for local builds as well as CI)
 v_ci_ffmpeg=n8.1.2
 
+# pinned meson version (1.13.x emits an empty -Wl,-rpath, in cross builds)
+v_meson=1.12.1
+
 # Vulkan headers used to compile mpv.
 #
 # The NDK's own headers are far older (r29: VK_HEADER_VERSION 275), while
@@ -56,4 +59,4 @@ v_ci_ffmpeg=n8.1.2
 v_vulkan=1.4.309
 
 # filename used to uniquely identify a build prefix
-ci_tarball="prefix-ndk-${v_ndk}-lua-${v_lua}-unibreak-${v_unibreak}-harfbuzz-${v_harfbuzz}-fribidi-${v_fribidi}-freetype-${v_freetype}-mbedtls-${v_mbedtls}-libxml2-${v_libxml2}-ffmpeg-${v_ci_ffmpeg}-vulkan-${v_vulkan}-mpv-${v_mpv}-libplacebo-${v_libplacebo}-libass-${v_libass}-dav1d-${v_dav1d}.tgz"
+ci_tarball="prefix-ndk-${v_ndk}-lua-${v_lua}-unibreak-${v_unibreak}-harfbuzz-${v_harfbuzz}-fribidi-${v_fribidi}-freetype-${v_freetype}-mbedtls-${v_mbedtls}-libxml2-${v_libxml2}-ffmpeg-${v_ci_ffmpeg}-vulkan-${v_vulkan}-mpv-${v_mpv}-libplacebo-${v_libplacebo}-libass-${v_libass}-dav1d-${v_dav1d}-meson-${v_meson}.tgz"

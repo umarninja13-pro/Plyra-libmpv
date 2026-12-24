@@ -23,18 +23,18 @@ jobs:
           distribution: temurin
           cache: gradle
 
-      # Invalidate the prefix when the pinned dependency versions change (depinfo.sh).
+      # v5: four ABIs + pinned meson 1.12.1 (invalidates the 2-ABI / meson 1.13 cache).
       - name: Cache pre-built native libraries (Prefix)
         uses: actions/cache@v4
         with:
           path: buildscripts/prefix/
-          key: "release-prefix-v4-${{ hashFiles('buildscripts/include/depinfo.sh') }}"
+          key: "release-prefix-v5-${{ hashFiles('buildscripts/include/depinfo.sh') }}"
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install autoconf pkg-config pkgconf libtool ninja-build python3-pip gperf nasm
-          sudo pip3 install meson
+          sudo pip3 install "meson==1.12.1"
 
       - name: Download SDK and dependency sources
         run: |
@@ -50,8 +50,10 @@ jobs:
           set -x
           unset ANDROID_SDK_ROOT
           cd buildscripts
-          ./buildall.sh --arch armv7l mpv
+          ./buildall.sh --arch x86 mpv
+          ./buildall.sh --arch x86_64 mpv
           ./buildall.sh --arch arm64 mpv
+          ./buildall.sh --arch armv7l mpv
           ./buildall.sh
           ./scripts/write_versions.sh arm64
           cd ..
