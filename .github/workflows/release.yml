@@ -23,12 +23,12 @@ jobs:
           distribution: temurin
           cache: gradle
 
-      # v5: four ABIs + pinned meson 1.12.1 (invalidates the 2-ABI / meson 1.13 cache).
+      # v6: cold-cache-safe FreeType/HarfBuzz two-pass build (+ 4 ABIs, meson 1.12.1).
       - name: Cache pre-built native libraries (Prefix)
         uses: actions/cache@v4
         with:
           path: buildscripts/prefix/
-          key: "release-prefix-v5-${{ hashFiles('buildscripts/include/depinfo.sh') }}"
+          key: "release-prefix-v6-${{ hashFiles('buildscripts/include/depinfo.sh') }}"
 
       - name: Install system dependencies
         run: |
