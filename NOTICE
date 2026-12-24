@@ -150,70 +150,87 @@ The 0.1.0 release build log shows FFmpeg configure printing
 This NOTICE is a compliance summary, not legal advice; consult qualified
 counsel for a release-specific compliance review.
 
-## 6. Corresponding source availability audit (as of 2026-12-24)
+## 6. Corresponding source availability
 
-### What this repository currently provides
+### Release tag and source archive
 
-- Build scripts for every component, plus exact version/commit pins in
-  [`buildscripts/include/depinfo.sh`](buildscripts/include/depinfo.sh) and
-  fetch rules in [`buildscripts/include/download-deps.sh`](buildscripts/include/download-deps.sh).
-- Source for the project's own JNI/Kotlin code and the patches applied to mpv:
-  [`buildscripts/patches/mpv-shaders.patch`](buildscripts/patches/mpv-shaders.patch)
-  and
-  [`buildscripts/patches/mpv-speed-sync.patch`](buildscripts/patches/mpv-speed-sync.patch).
-  (The repository also contains legacy `vulkan.patch` and
-  `buildscripts/vulkan-fix.sh` files that the current build scripts do not
-  reference.)
-- Pinned upstream URLs/revisions:
-  - mpv `ec87451370bfe19ad36976bc27658cce1648828d`, libplacebo
-    `4cae5a1bdc32084b4757eca9906433d56f3aa3d4` (recursive submodules), libass
-    `e8d515ae1b7021fa2c888daec730b7a90bd6f276`, dav1d
-    `cb287e947ecb40e1fb6626212143fdb35743c5a7`.
-  - FFmpeg tag `n8.1.2`, resolved to commit
-    `38b88335f99e76ed89ff3c93f877fdefce736c13` (annotated tag object
-    `1c2c67c0b9f7f66ab32c19dcf7f227bcd290aa4c`).
-  - Lua 5.2.4, libunibreak 7.0, HarfBuzz 14.2.1, FriBidi 1.0.16, FreeType
-    2.14.3, Mbed TLS 3.6.5, libxml2 2.15.4 (release tarballs / git clone as
-    listed in `download-deps.sh`).
-  - Android NDK r29 (`29.0.14206865`) supplies shaderc 2022.3,
-    glslang 11.11.0 (`89db4e1c...`), SPIRV-Tools v2022.4 (`eb0a3663...`),
-    SPIRV-Headers (`85a1ed20...`) and LLVM libc++ (LLVM commit `5e96669f...`).
-  - Vulkan-Headers 1.4.309 (compile-time only) and Meson 1.12.1.
+The accepted 0.1.0 AAR (SHA-256
+`096811574c19169e7c43c3728970b7a30c524b219b6566ec6c33b1fd3a80ba0d`) is
+published from release tag **`v0.1.0-plyra.1`**. The existing `v0.1.0` tag
+(pointed at older upstream commit `6fd92aad092ead3f1db177707314db5537a4dfce`)
+was not moved or deleted.
 
-### Gaps / risks before public distribution
+Exact corresponding source for every library linked into the AAR is attached
+to that tag's GitHub Release as:
 
-1. **No dedicated release tag or source archive for this 0.1.0 build.**
-   The 0.1.0 artifact was built from code baseline commit
-   `f3e3a8773da3e736393d127d22d40ccbdf48acd5`, which is not tagged. The
-   existing tag `v0.1.0` points to an older upstream commit
-   `6fd92aad092ead3f1db177707314db5537a4dfce` (2026-11-29), and `v0.1.2`
-   points to upstream `192b3495cbd891c9f7a23d8d33b0fd61ce4694e9`. The
-   `release` workflow only uploads the Maven repository as a workflow
-   artifact; it does not create a tag, GitHub Release, source archive or
-   public Maven publication.
-2. **Dependency sources are not vendored in this repository.** They are
-   downloaded from upstream at build time. Upstream tarballs or git history
-   could move or disappear, so the repository alone does not guarantee durable
-   Corresponding Source for recipients.
-3. **FreeType is fetched from a branch/tag name (`VER-2-14-3`), not an immutable
-   commit**, and FFmpeg is fetched shallowly by tag (`n8.1.2`). The resolved
-   FFmpeg commit is recorded above but not encoded in the fetch script.
-4. **Downloads are not checksum-verified by the scripts.** Tarballs and the NDK
-   archive are fetched from upstream URLs without hash checks; this is a
-   supply-chain and reproducibility risk (and also means a future archive
-   differs silently if upstream changes).
-5. **Global source offer is not yet published.** No GPLv3 source offer/document
-   is provided to recipients outside this repository.
+**[plyra-libmpv-0.1.0-corresponding-source.tar.xz](https://github.com/umarninja13-pro/Plyra-libmpv/releases/download/v0.1.0-plyra.1/plyra-libmpv-0.1.0-corresponding-source.tar.xz)**
 
-### Recommended actions before publishing anything
+The archive contains:
 
-- Create a dedicated, unambiguous release tag for the release commit (note the
-  existing reused `v0.1.0` tag) and publish a durable source snapshot/source
-  offer containing this repository, `NOTICE`, `licenses/`, patches and the
-  exact dependency sources used (or provide a GPLv3-compliant written offer).
-- In a separately approved build-script change, pin FreeType by exact commit,
-  record/verify checksums for all downloaded archives, and consider mirroring
-  release-critical dependency sources.
-- Ensure every distributed AAR/app ships `LICENSE`, `NOTICE`, `licenses/` and
-  a working Corresponding Source link/offer, and have downstream app
-  distributors review GPLv3 §6 Installation Information obligations.
+- A snapshot of this repository at tag `v0.1.0-plyra.1` (project JNI/Kotlin
+  code, `libplayer.so` source, build scripts, `buildscripts/include/depinfo.sh`,
+  patches, `LICENSE`, this `NOTICE` and `licenses/`).
+- The exact pinned sources of all linked third-party components, with git
+  metadata removed:
+  - FFmpeg `n8.1.2` at commit `38b88335f99e76ed89ff3c93f877fdefce736c13`
+    (annotated tag object `1c2c67c0b9f7f66ab32c19dcf7f227bcd290aa4c`)
+  - mpv `ec87451370bfe19ad36976bc27658cce1648828d`, with
+    `buildscripts/patches/mpv-speed-sync.patch` applied (the patch applied by
+    the build at this revision; `mpv-shaders.patch` is also included but its
+    dry-run did not match this mpv revision and was skipped by the build)
+  - libplacebo `4cae5a1bdc32084b4757eca9906433d56f3aa3d4` plus its initialized
+    submodules (`Vulkan-Headers` `74d8a6cb930c68ef617b202c3ff3c59d919e086b`,
+    `fast_float` `97b54ca9e75f5303507699d27c6b4f4efe4641a1`, `glad`
+    `73db193f853e2ee079bf3ca8a64aa2eaf6459043`, `jinja`
+    `15206881c006c79667fe5154fe80c01c65410679`, `markupsafe`
+    `297fc8e356e6836a62087949245d09a28e9f1b13`, `nuklear`
+    `242f35efa067a46c595645eeda7b1771ea1f83b1`)
+  - libass `e8d515ae1b7021fa2c888daec730b7a90bd6f276`
+  - dav1d `cb287e947ecb40e1fb6626212143fdb35743c5a7`
+  - FreeType 2.14.3 at commit `0a0221a1347e2f1e07c395263540026e9a0aa7c7`
+    (`VER-2-14-3`), including submodule `dlg` at
+    `395ccad2c1e0daae535c4d20bb0a3f2424648e17`
+  - FriBidi 1.0.16, HarfBuzz 14.2.1, libunibreak 7.0, Lua 5.2.4,
+    Mbed TLS 3.6.5, libxml2 2.15.4
+  - NDK r29 `sources/third_party/shaderc` (shaderc 2022.3; glslang 11.11.0
+    revision `89db4e1caa273a057ea46deba709c6e50001b314`; SPIRV-Tools v2022.4
+    revision `eb0a36633d2acf4de82588504f951ad0f2cecacb`; SPIRV-Headers
+    revision `85a1ed200d50660786c1a88d9166e871123cce39`)
+  - LLVM libc++/libc++abi/libunwind sources at commit
+    `5e96669f06077099aa41290cdb4c5e6fa0f59349` for `libc++_shared.so`
+  - Vulkan-Headers 1.4.309 (compile-time headers, commit
+    `952f776f6573aafbb62ea717d871cd1d6816c387`)
+- A manifest with upstream URLs, pinned revisions, archive checksums and
+  per-file `SHA256SUMS`.
+
+### Source availability findings and remaining risks
+
+1. **Release tag and archive are now provided.** `v0.1.0-plyra.1` is a
+   distinct tag created on top of the 0.1.0 docs/license commit; the accepted
+   AAR was built from code baseline `f3e3a8773da3e736393d127d22d40ccbdf48acd5`
+   (identical code/build scripts; only docs and license files were added).
+   The `release` workflow itself still only uploads its Maven workflow
+   artifact and does not create tags, Releases or source archives.
+2. **Dependency sources are archived out-of-tree.** The repository still does
+   not vendor dependencies; the GitHub Release asset linked above is the
+   durable Corresponding Source bundle. Anyone redistributing the AAR or an
+   app containing it must keep that asset/link available (or provide an
+   equivalent GPLv3-compliant source offer).
+3. **Some fetch scripts still resolve mutable names.** FreeType is cloned by
+   tag (`VER-2-14-3`) and FFmpeg is cloned shallowly by tag (`n8.1.2`); the
+   exact commit IDs are recorded above and in the source archive manifest but
+   are not forced by `download-deps.sh`.
+4. **Build scripts do not verify download checksums.** Tarballs and the NDK
+   archive are fetched without hash checks. Checksums of the archives used for
+   this release are recorded in the source archive manifest.
+5. **Build-script hardening remains optional follow-up.** A separately
+   approved build-script change can pin FreeType/FFmpeg by exact commit and
+   verify all downloaded archive checksums/mirror release-critical sources.
+6. **Downstream distribution duties remain.** Every distributed AAR/app must
+   ship `LICENSE`, this `NOTICE`, `licenses/` and a working link to the
+   Corresponding Source archive or offer; downstream app distributors must
+   review GPLv3 §6 Installation Information obligations.
+
+For completeness, output/install scripts, patches and exact source versions
+remain available both in the repository at tag `v0.1.0-plyra.1` and in the
+source archive above.
