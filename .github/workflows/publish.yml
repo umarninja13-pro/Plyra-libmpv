@@ -1,0 +1,262 @@
+name: publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish-gh-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download accepted 0.1.0 Maven artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/artifact"
+          mkdir -p "$RUNNER_TEMP/artifact"
+          gh run download 51561431303 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name plyra-libmpv-0.1.0-maven \
+            --dir "$RUNNER_TEMP/artifact"
+
+      - name: Build and verify gh-pages tree
+        run: |
+          set -euo pipefail
+          ARTIFACT_DIR="$RUNNER_TEMP/artifact"
+          if [ -d "$ARTIFACT_DIR/com/umkt/plyra-libmpv" ]; then
+            MAVEN_ROOT="$ARTIFACT_DIR"
+          elif [ -d "$ARTIFACT_DIR/plyra-libmpv-0.1.0-maven/com/umkt/plyra-libmpv" ]; then
+            MAVEN_ROOT="$ARTIFACT_DIR/plyra-libmpv-0.1.0-maven"
+          else
+            echo "Maven artifact root not found under $ARTIFACT_DIR" >&2
+            find "$ARTIFACT_DIR" -maxdepth 4 -print >&2
+            exit 1
+          fi
+
+          SITE="$RUNNER_TEMP/gh-pages-site"
+          rm -rf "$SITE"
+          mkdir -p "$SITE"
+          touch "$SITE/.nojekyll"
+          cp LICENSE NOTICE "$SITE/"
+          cp -R licenses "$SITE/licenses"
+          cp -R "$MAVEN_ROOT/com" "$SITE/com"
+
+          cat > "$SITE/index.html" <<'INDEX_HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Plyra-libmpv Maven Repository</title>
+            <style>
+              :root { color-scheme: light dark; }
+              body {
+                max-width: 56rem;
+                margin: 2rem auto;
+                padding: 0 1rem 3rem;
+                font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+                line-height: 1.55;
+              }
+              h1 { margin-bottom: 0.25rem; }
+              h2 { margin-top: 2rem; border-bottom: 1px solid #8884; padding-bottom: 0.25rem; }
+              code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+              code { overflow-wrap: anywhere; }
+              pre {
+                padding: 0.9rem 1rem;
+                overflow-x: auto;
+                background: #8881;
+                border-radius: 6px;
+              }
+              table { border-collapse: collapse; width: 100%; }
+              th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #8884; vertical-align: top; }
+              th { white-space: nowrap; }
+              .muted { opacity: 0.75; font-size: 0.92rem; }
+            </style>
+          </head>
+          <body>
+            <h1>Plyra-libmpv Maven Repository</h1>
+            <p class="muted">
+              Static Maven repository for <code>com.umkt:plyra-libmpv</code>, served from the
+              <code>gh-pages</code> branch of
+              <a href="https://github.com/umarninja13-pro/Plyra-libmpv">umarninja13-pro/Plyra-libmpv</a>.
+            </p>
+
+            <h2>Artifact</h2>
+            <table>
+              <tr><th>Coordinates</th><td><code>com.umkt:plyra-libmpv:0.1.0</code></td></tr>
+              <tr><th>Repository URL</th><td><code>https://umarninja13-pro.github.io/Plyra-libmpv</code></td></tr>
+              <tr><th>Release tag</th><td><code>v0.1.0-plyra.1</code></td></tr>
+              <tr><th>AAR</th><td><code>plyra-libmpv-0.1.0.aar</code> (79,450,255 bytes)<br>SHA-256: <code>096811574c19169e7c43c3728970b7a30c524b219b6566ec6c33b1fd3a80ba0d</code></td></tr>
+            </table>
+
+            <h2>Gradle usage</h2>
+            <pre><code>// settings.gradle.kts
+          dependencyResolutionManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  maven { url = uri("https://umarninja13-pro.github.io/Plyra-libmpv") }
+              }
+          }
+
+          // app/build.gradle.kts
+          dependencies {
+              implementation("com.umkt:plyra-libmpv:0.1.0")
+          }</code></pre>
+
+            <h2>Files</h2>
+            <table>
+              <tr><th>File</th><th>Bytes</th></tr>
+              <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar">plyra-libmpv-0.1.0.aar</a></td><td>79,450,255</td></tr>
+              <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.pom">plyra-libmpv-0.1.0.pom</a></td><td>1,177</td></tr>
+              <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.module">plyra-libmpv-0.1.0.module</a></td><td>3,044</td></tr>
+              <tr><td><a href="com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0-sources.jar">plyra-libmpv-0.1.0-sources.jar</a></td><td>17,320</td></tr>
+              <tr><td><a href="com/umkt/plyra-libmpv/maven-metadata.xml">maven-metadata.xml</a></td><td>327</td></tr>
+            </table>
+            <p class="muted">
+              Every published file also has <code>.md5</code>, <code>.sha1</code>,
+              <code>.sha256</code> and <code>.sha512</code> checksum sidecars in the same
+              directory.
+            </p>
+
+            <h2>Corresponding source</h2>
+            <p>
+              The accepted 0.1.0 AAR links GPL-3.0-or-later and LGPL-2.1-or-later
+              components. Exact corresponding source for the repository snapshot and all
+              pinned third-party libraries is attached to release
+              <code>v0.1.0-plyra.1</code>:
+            </p>
+            <p>
+              <a href="https://github.com/umarninja13-pro/Plyra-libmpv/releases/download/v0.1.0-plyra.1/plyra-libmpv-0.1.0-corresponding-source.tar.xz">
+                <code>plyra-libmpv-0.1.0-corresponding-source.tar.xz</code>
+              </a>
+            </p>
+            <p class="muted">
+              Source repository at the release tag:
+              <a href="https://github.com/umarninja13-pro/Plyra-libmpv/tree/v0.1.0-plyra.1">github.com/umarninja13-pro/Plyra-libmpv/tree/v0.1.0-plyra.1</a>.
+              The source archive includes a manifest, patches, license files and a
+              per-file <code>SHA256SUMS</code>.
+            </p>
+
+            <h2>Licenses and notices</h2>
+            <ul>
+              <li><a href="LICENSE">LICENSE</a> — project license (MIT).</li>
+              <li><a href="NOTICE">NOTICE</a> — bundled libraries, versions, licenses and source availability.</li>
+              <li><a href="https://github.com/umarninja13-pro/Plyra-libmpv/tree/v0.1.0-plyra.1/licenses">licenses/</a> — 29 third-party license texts (also present in the <code>licenses/</code> directory of this site).</li>
+            </ul>
+            <p class="muted">
+              Downstream distributors must preserve <code>LICENSE</code>, <code>NOTICE</code>,
+              the <code>licenses/</code> files and a working link to the corresponding
+              source archive (or provide an equivalent GPLv3-compliant source offer).
+            </p>
+          </body>
+          </html>
+          INDEX_HTML
+
+          find "$SITE" -type f -exec chmod 644 {} +
+
+          echo "096811574c19169e7c43c3728970b7a30c524b219b6566ec6c33b1fd3a80ba0d  $SITE/com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar" | sha256sum -c -
+
+          cat > "$RUNNER_TEMP/expected-gh-pages.sha256" <<'EXPECTED_SHA256'
+          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
+          a618084dcea6a9a555571ffc1c7dd828eb40c20c8287dc3c3cbf5831ce72c506  LICENSE
+          d0e303da1d6092e6dccdfd2be1f19f00ef9d47b42f0e9fe16c1159798a2f00c6  NOTICE
+          0207f041dec1626ad092755fba138d1c9c2e4a306b0c529619183634ec7f7d3f  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0-sources.jar
+          66ceceaa842426e0e222af8a4ace438e65cf2cc1bc760822f74996f2cece5e54  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0-sources.jar.md5
+          096c9ee48d96a7f18c981792ef8c25b99188278935ff8fd7741909891304caa8  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0-sources.jar.sha1
+          00fae1706f341fa7d4c0a4a0f650e441559bf13122e8db504adc2bcf7c8d1e2b  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0-sources.jar.sha256
+          2db75bf25a33ae2c6bfe25f7728c15863c7acb024560de28a82651382687afed  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0-sources.jar.sha512
+          096811574c19169e7c43c3728970b7a30c524b219b6566ec6c33b1fd3a80ba0d  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar
+          5a6b68fe330d0f65466c66a95341117fd0a387137346c36a3f65853c435ce73e  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar.md5
+          e48ebac692febfb33308d314be4b43136c66572d209298a43f3059e71fc3d324  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar.sha1
+          70526c4cc9c0447ad1ea30c1a586fb41789bf3ae569588167d113e322146b6ae  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar.sha256
+          669e1479d356439e6b4553735db4ff9b70dc1327591dd7e51b2c009a010c0235  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.aar.sha512
+          490d9fc0db46b07a91a31efa22d0c1a69ac23f2fd1eb3287f9bd9b507bf89cd3  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.module
+          c735b06fd549ef50046934a2b355c4a4375e44d48625584773786874e710a6d8  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.module.md5
+          78eb81e919dc45223817960f2726f9cd0fe78025a341777b59282d49bdf43415  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.module.sha1
+          26a2922152f4138e4d3a9b6683b2c7ed8822af743e8ec081ffac1354d6a03fa9  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.module.sha256
+          b6a6dd287d421ed2b36de176e944b9f225a93686baba670860f8ae1e75e7c123  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.module.sha512
+          fecdcc6feb6ac3c266a53f6d8bc739e3e21cf3e021048780b1cd911d21968735  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.pom
+          968ee4f146792a59577acdee09920f42d43f16519dd011fb98810a4fea7be85e  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.pom.md5
+          dd4c39872a1df7d73fbf38499ee51f4fd0514a792a51a6c4989dc6a51a450e3d  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.pom.sha1
+          1ddae68ff26e6cfc455b2db128763a58acc49a83e5101ce6d003067ee91f4182  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.pom.sha256
+          b1f8317c007495f53534306b6daaa7beb332fe94797130845eefeb2c9fc1f71d  com/umkt/plyra-libmpv/0.1.0/plyra-libmpv-0.1.0.pom.sha512
+          d18f7debe6e8d042c8adfd2d8aa043eb9f75747f816d75df8cc578828bf54614  com/umkt/plyra-libmpv/maven-metadata.xml
+          02b7fa6090f5f39f8b92548090deb9d740b8189599556f6f6a7ef2304388498d  com/umkt/plyra-libmpv/maven-metadata.xml.md5
+          b27a8804eb61741759c58e1c7f340235dd26018259dcf4cd41b691a45513c4f5  com/umkt/plyra-libmpv/maven-metadata.xml.sha1
+          409a4cf737c3506c4bae415d3568ae0074919029082b9699dbbcb87605157ecf  com/umkt/plyra-libmpv/maven-metadata.xml.sha256
+          3b5db49707257d1f2dda3f95cea7535efc30677c050253e97380f2e8cac142c4  com/umkt/plyra-libmpv/maven-metadata.xml.sha512
+          97595066ff2b2f2f10a0db6623f8736b65cd9f89f85f95fa449fec7470dd3617  index.html
+          809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0  licenses/AndroidX-LICENSE.txt
+          8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  licenses/FFmpeg-COPYING.GPLv2
+          8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  licenses/FFmpeg-COPYING.GPLv3
+          246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30  licenses/FFmpeg-COPYING.LGPLv2.1
+          da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  licenses/FFmpeg-COPYING.LGPLv3
+          2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af  licenses/FFmpeg-LICENSE.md
+          5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f  licenses/FreeType-FTL
+          c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18  licenses/FreeType-GPLv2
+          cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  licenses/Kotlin-stdlib-LICENSE.txt
+          539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b  licenses/LLVM-libc++-LICENSE.txt
+          4d08888399105dc6235ae33fc0aa60d5934253292c25c89c66ed21f0eaa63aaa  licenses/Lua-5.2.4-LICENSE.txt
+          3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04  licenses/MPL-2.0.txt
+          cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a  licenses/Noto-OFL-1.1.txt
+          ac24e5ea920e4318e4d02c4086ae51f53cfb03feed06c18df1019e7ada1ec7bc  licenses/Vulkan-Headers-LICENSE.txt
+          dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5  licenses/dav1d-COPYING
+          32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b  licenses/fribidi-COPYING
+          adb783e734e906d1f46db5df29991dbde84bdb0ceab502ac2febb44fe3c2b5f4  licenses/glslang-LICENSE.txt
+          ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64  licenses/harfbuzz-COPYING
+          f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c  licenses/libass-COPYING
+          b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d  licenses/libplacebo-LICENSE
+          0c57e2ec42ece17791a75d2f9b2f8e0663181be008667a507f765b3ef22522db  licenses/libunibreak-LICENCE
+          5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626  licenses/libxml2-Copyright
+          9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b  licenses/mbedtls-LICENSE
+          bfe9ee4cceabcb8ecbfadf208d04156f73d801e6a57369a5606bb8341e204a23  licenses/mpv-Copyright
+          edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6  licenses/mpv-LICENSE.GPL
+          72b672113d642cbb8ef5dcc76938db801983c56e50b1400ab930f1a64d6dc8d9  licenses/mpv-LICENSE.LGPL
+          c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  licenses/shaderc-LICENSE.txt
+          9b243f6f0bf44e295ff411a0f7b7642d1d0dff7cdc42507e9f7206f439e51b5a  licenses/spirv-headers-LICENSE.txt
+          cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  licenses/spirv-tools-LICENSE.txt
+          EXPECTED_SHA256
+
+          (cd "$SITE" && sha256sum -c "$RUNNER_TEMP/expected-gh-pages.sha256")
+          find "$SITE" -type f -printf '%P\n' | LC_ALL=C sort > "$RUNNER_TEMP/actual-gh-pages-files.txt"
+          awk '{print $2}' "$RUNNER_TEMP/expected-gh-pages.sha256" | LC_ALL=C sort > "$RUNNER_TEMP/expected-gh-pages-files.txt"
+          diff -u "$RUNNER_TEMP/expected-gh-pages-files.txt" "$RUNNER_TEMP/actual-gh-pages-files.txt"
+          test "$(wc -l < "$RUNNER_TEMP/actual-gh-pages-files.txt")" -eq 58
+
+      - name: Publish verified tree to gh-pages
+        run: |
+          set -euo pipefail
+          EXISTING=$(git ls-remote origin refs/heads/gh-pages)
+          if [ -n "$EXISTING" ]; then
+            echo "Remote gh-pages branch already exists ($EXISTING); refusing to overwrite." >&2
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          SITE="$RUNNER_TEMP/gh-pages-site"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/gh-pages-index"
+          rm -f "$GIT_INDEX_FILE"
+          (
+            cd "$SITE"
+            git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$SITE" add -A -- .
+          )
+          TREE=$(git write-tree)
+          if [ "$TREE" != "19981d4c66e1a467c4b2866176b4286dd3fd6a8d" ]; then
+            echo "gh-pages tree hash mismatch: got $TREE, expected 19981d4c66e1a467c4b2866176b4286dd3fd6a8d" >&2
+            exit 1
+          fi
+          COMMIT=$(git commit-tree "$TREE" -m "publish Maven repository for com.umkt:plyra-libmpv:0.1.0 [skip ci]")
+          git update-ref refs/heads/gh-pages "$COMMIT"
+          git push origin gh-pages
+          REMOTE=$(git ls-remote origin refs/heads/gh-pages | awk '{print $1}')
+          test "$REMOTE" = "$COMMIT"
+          echo "Published gh-pages commit $COMMIT"
