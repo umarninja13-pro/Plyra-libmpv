@@ -10,6 +10,10 @@ The library is not an app and has no player UI of its own. It exposes the
 helpers for fast thumbnails, clip export, audio-envelope scanning and subtitle
 font / TLS CA asset handling.
 
+## Used by
+
+- **[Plyra Player](https://github.com/umarninja13-pro/Plyra-Player)** — the Android media player this library was built for; a real-world example of Plyra-libmpv in production.
+
 ## Contents
 
 The library artifact is `com.umkt:plyra-libmpv:0.1.0` (AAR, POM and sources
